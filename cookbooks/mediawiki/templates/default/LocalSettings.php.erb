@@ -162,7 +162,7 @@ $wgSecretKey = '<%= @secret_key %>';
 
 ## Default skin: you can change the default skin. Use the internal symbolic
 ## names, ie 'standard', 'nostalgia', 'cologneblue', 'monobook', 'vector':
-<% if @mediawiki[:skin] -%>
+<% unless @mediawiki[:skin].empty? -%>
 $wgDefaultSkin = "<%= @mediawiki[:skin] %>";
 <% end -%>
 $wgVectorLanguageInMainPageHeader = false;
