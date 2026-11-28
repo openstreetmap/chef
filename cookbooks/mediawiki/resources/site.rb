@@ -34,7 +34,7 @@ property :email_contact, :kind_of => String, :default => ""
 property :email_sender, :kind_of => String, :default => ""
 property :email_sender_name, :kind_of => String, :default => "MediaWiki Mail"
 property :commons, :kind_of => [TrueClass, FalseClass], :default => true
-property :skin, :kind_of => String, :default => "vector"
+property :skin, :kind_of => String, :default => ""
 property :site_notice, :kind_of => [String, TrueClass, FalseClass], :default => false
 property :site_readonly, :kind_of => [String, TrueClass, FalseClass], :default => false
 property :admin_user, :kind_of => String, :default => "Admin"
