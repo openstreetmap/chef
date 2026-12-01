@@ -267,6 +267,9 @@ ErrorLog /var/log/apache2/error.log
 
   # Restrict access to CDN nodes and admins
   <Location />
+    # Merge with existing rules such as mod_status rules
+    AuthMerging and
+    # Connections that came through the CDN
     Require expr "%{CONN_REMOTE_ADDR} != %{REMOTE_ADDR}"
     # Fastly POPs
 <% @fastly.sort.each do |address| -%>
