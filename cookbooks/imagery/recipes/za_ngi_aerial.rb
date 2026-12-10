@@ -26,7 +26,7 @@ imagery_site "aerial.openstreetmap.org.za" do
   uses_tiler true
 end
 
-ngi_aerial_revision = File.mtime("/store/imagery/za/za-25cm/mosaic-tiler-file.db.sqlite").utc.strftime("%Y%m%d")
+ngi_aerial_revision = File.mtime("/store/imagery/za/za-25cm/mosaic-tiler-file.db.sqlite").utc.strftime("%Y%m%d").to_i
 
 imagery_layer "ngi-aerial" do
   site "aerial.openstreetmap.org.za"
