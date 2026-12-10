@@ -26,6 +26,8 @@ imagery_site "aerial.openstreetmap.org.za" do
   uses_tiler true
 end
 
+ngi_aerial_revision = File.mtime("/store/imagery/za/za-25cm/mosaic-tiler-file.db.sqlite").utc.strftime("%Y%m%d")
+
 imagery_layer "ngi-aerial" do
   site "aerial.openstreetmap.org.za"
   uses_tiler true
@@ -36,5 +38,5 @@ imagery_layer "ngi-aerial" do
   extension "png"
   default_layer true
   url_aliases ["/ngi-aerial"]
-  revision 10
+  revision ngi_aerial_revision
 end
