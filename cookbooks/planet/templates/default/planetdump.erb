@@ -64,7 +64,7 @@ PGPASSWORD="<%= @password %>" \
 
 # Run the dump
 time nice -n 19 /opt/planet-dump-ng/planet-dump-ng \
-     --max-concurrency=4 \
+     --max-concurrency=8 \
      -c "pbzip2 -c" -f "/store/planetdump/osm.dmp" --dense-nodes=1 \
      -C "changesets-${date}.osm.bz2" \
      -D "discussions-${date}.osm.bz2" \
