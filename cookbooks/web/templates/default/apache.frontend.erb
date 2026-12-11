@@ -172,10 +172,10 @@ ErrorLog /var/log/apache2/error.log
   #
   # Set expiry for other static content
   #
-  <Location /export/embed.html>
+  <LocationMatch "^/export/embed(?:\.html)?$">
     ExpiresDefault "access plus 7 days"
     Header always set Referrer-Policy "no-referrer-when-downgrade"
-  </Location>
+  </LocationMatch>
   <Location /images/>
     ExpiresDefault "access plus 10 years"
   </Location>
