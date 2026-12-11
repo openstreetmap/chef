@@ -172,11 +172,11 @@ ErrorLog /var/log/apache2/error.log
   #
   # Set expiry for other static content
   #
-  <LocationMatch "^/export/embed(?:\.html)?$">
-    ExpiresDefault "access plus 7 days"
+  <Directory <%= node[:web][:base_directory] %>/rails/public/export>
+    ExpiresDefault "access plus 1 hour"
     AllowOverride FileInfo
     Header always set Referrer-Policy "no-referrer-when-downgrade"
-  </LocationMatch>
+  </Directory>
   <Location /images/>
     ExpiresDefault "access plus 10 years"
   </Location>
