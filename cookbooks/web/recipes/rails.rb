@@ -168,7 +168,7 @@ rails_port "www.openstreetmap.org" do
   # Requests to modify the imagery blacklist should come from the DWG only
   imagery_blacklist [
     # Current Google imagery URLs have google or googleapis in the domain
-    ".*\\.google(apis)?\\..*/.*",
+    ".*(//|\\.)google(apis)?\\..*/.*",
     # Blacklist VWorld
     "https?://xdworld\\.vworld\\.kr[/:].*",
     # Blacklist here
