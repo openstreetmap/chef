@@ -8,10 +8,10 @@ default[:vectortile][:replication][:enabled] = true
 default[:vectortile][:replication][:tileupdate] = true
 default[:vectortile][:replication][:threads] = [0.5 * node.cpu_cores, 2].max.ceil
 default[:vectortile][:rerender][:lowzoom][:enabled] = true
-default[:vectortile][:rerender][:lowzoom][:threads] = [0.5 * node.cpu_cores, 2].max.ceil
+default[:vectortile][:rerender][:lowzoom][:threads] = [0.2 * node.cpu_cores, 2].max.ceil
 default[:vectortile][:rerender][:lowzoom][:maxzoom] = 9
 default[:vectortile][:ocean][:enabled] = true
-default[:vectortile][:ocean][:threads] = [0.5 * node.cpu_cores, 2].max.ceil
+default[:vectortile][:ocean][:threads] = [0.2 * node.cpu_cores, 2].max.ceil
 default[:vectortile][:ocean][:tileupdate] = true
 
 default[:vectortile][:tilekiln][:version] = "0.8.4"
