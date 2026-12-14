@@ -10,7 +10,7 @@ discovery:
         - roleArn: "arn:aws:iam::173189593406:role/osm-cloudwatch-export-role" # osm-main
       period: 86400
       length: 86400
-      metrics:
+      metrics: &s3-storage-metrics
         - name: BucketSizeBytes
           statistics: [Average]
         - name: NumberOfObjects
@@ -23,7 +23,7 @@ discovery:
         - roleArn: "arn:aws:iam::173189593406:role/osm-cloudwatch-export-role" # osm-main
       period: 300
       length: 300
-      metrics:
+      metrics: &s3-activity-metrics
         - name: AllRequests
           statistics: [Sum]
         - name: GetRequests
@@ -66,11 +66,7 @@ discovery:
         - roleArn: "arn:aws:iam::630658470130:role/osm-cloudwatch-export-role" # osm-planet (pds)
       period: 86400
       length: 86400
-      metrics:
-        - name: BucketSizeBytes
-          statistics: [Average]
-        - name: NumberOfObjects
-          statistics: [Average]
+      metrics: *s3-storage-metrics
     - type: AWS/S3
       regions:
         - eu-central-1
@@ -79,54 +75,17 @@ discovery:
         - roleArn: "arn:aws:iam::630658470130:role/osm-cloudwatch-export-role" # osm-planet (pds)
       period: 300
       length: 300
-      metrics:
-        - name: AllRequests
-          statistics: [Sum]
-        - name: GetRequests
-          statistics: [Sum]
-        - name: PutRequests
-          statistics: [Sum]
-        - name: DeleteRequests
-          statistics: [Sum]
-        - name: HeadRequests
-          statistics: [Sum]
-        - name: PostRequests
-          statistics: [Sum]
-        - name: ListRequests
-          statistics: [Sum]
-        - name: BytesDownloaded
-          statistics: [Sum]
-        - name: BytesUploaded
-          statistics: [Sum]
-        - name: 4xxErrors
-          statistics: [Sum]
-        - name: 5xxErrors
-          statistics: [Sum]
-        - name: FirstByteLatency
-          statistics: [Minimum, Maximum, Average]
-        - name: TotalRequestLatency
-          statistics: [Minimum, Maximum, Average]
-        - name: ReplicationLatency
-          statistics: [Maximum]
-        - name: BytesPendingReplication
-          statistics: [Maximum]
-        - name: OperationsPendingReplication
-          statistics: [Maximum]
-        - name: OperationsFailedReplication
-          statistics: [Sum]
+      metrics: *s3-activity-metrics
     - type: AWS/S3
       regions:
         - eu-north-1
         - eu-west-1
       roles:
         - roleArn: "arn:aws:iam::674083635870:role/osm-cloudwatch-export-role" # osm-backup
+        - roleArn: "arn:aws:iam::718881314972:role/osm-cloudwatch-export-role" # osm-infra
       period: 86400
       length: 86400
-      metrics:
-        - name: BucketSizeBytes
-          statistics: [Average]
-        - name: NumberOfObjects
-          statistics: [Average]
+      metrics: *s3-storage-metrics
     - type: AWS/S3
       regions:
         - eu-north-1
@@ -137,54 +96,17 @@ discovery:
         - roleArn: "arn:aws:iam::905542449881:role/osm-cloudwatch-export-role" # osm-recovery
       period: 86400
       length: 86400
-      metrics:
-        - name: BucketSizeBytes
-          statistics: [Average]
-        - name: NumberOfObjects
-          statistics: [Average]
+      metrics: *s3-storage-metrics
     - type: AWS/S3
       regions:
         - eu-north-1
         - eu-west-1
       roles:
         - roleArn: "arn:aws:iam::674083635870:role/osm-cloudwatch-export-role" # osm-backup
+        - roleArn: "arn:aws:iam::718881314972:role/osm-cloudwatch-export-role" # osm-infra
       period: 300
       length: 300
-      metrics:
-        - name: AllRequests
-          statistics: [Sum]
-        - name: GetRequests
-          statistics: [Sum]
-        - name: PutRequests
-          statistics: [Sum]
-        - name: DeleteRequests
-          statistics: [Sum]
-        - name: HeadRequests
-          statistics: [Sum]
-        - name: PostRequests
-          statistics: [Sum]
-        - name: ListRequests
-          statistics: [Sum]
-        - name: BytesDownloaded
-          statistics: [Sum]
-        - name: BytesUploaded
-          statistics: [Sum]
-        - name: 4xxErrors
-          statistics: [Sum]
-        - name: 5xxErrors
-          statistics: [Sum]
-        - name: FirstByteLatency
-          statistics: [Minimum, Maximum, Average]
-        - name: TotalRequestLatency
-          statistics: [Minimum, Maximum, Average]
-        - name: ReplicationLatency
-          statistics: [Maximum]
-        - name: BytesPendingReplication
-          statistics: [Maximum]
-        - name: OperationsPendingReplication
-          statistics: [Maximum]
-        - name: OperationsFailedReplication
-          statistics: [Sum]
+      metrics: *s3-activity-metrics
     - type: AWS/S3
       regions:
         - eu-north-1
@@ -195,41 +117,7 @@ discovery:
         - roleArn: "arn:aws:iam::905542449881:role/osm-cloudwatch-export-role" # osm-recovery
       period: 300
       length: 300
-      metrics:
-        - name: AllRequests
-          statistics: [Sum]
-        - name: GetRequests
-          statistics: [Sum]
-        - name: PutRequests
-          statistics: [Sum]
-        - name: DeleteRequests
-          statistics: [Sum]
-        - name: HeadRequests
-          statistics: [Sum]
-        - name: PostRequests
-          statistics: [Sum]
-        - name: ListRequests
-          statistics: [Sum]
-        - name: BytesDownloaded
-          statistics: [Sum]
-        - name: BytesUploaded
-          statistics: [Sum]
-        - name: 4xxErrors
-          statistics: [Sum]
-        - name: 5xxErrors
-          statistics: [Sum]
-        - name: FirstByteLatency
-          statistics: [Minimum, Maximum, Average]
-        - name: TotalRequestLatency
-          statistics: [Minimum, Maximum, Average]
-        - name: ReplicationLatency
-          statistics: [Maximum]
-        - name: BytesPendingReplication
-          statistics: [Maximum]
-        - name: OperationsPendingReplication
-          statistics: [Maximum]
-        - name: OperationsFailedReplication
-          statistics: [Sum]
+      metrics: *s3-activity-metrics
     - type: AWS/EC2
       regions:
         - us-east-2
@@ -237,7 +125,7 @@ discovery:
         - roleArn: "arn:aws:iam::683740446523:role/osm-cloudwatch-export-role" # osm-render
       period: 300
       length: 300
-      metrics:
+      metrics: &ec2-metrics
         - name: CPUUtilization
           statistics: [Average]
         - name: DiskReadOps
@@ -269,31 +157,7 @@ discovery:
         - roleArn: "arn:aws:iam::654129064878:role/osm-cloudwatch-export-role" # osm-dev
       period: 300
       length: 300
-      metrics:
-        - name: CPUUtilization
-          statistics: [Average]
-        - name: DiskReadOps
-          statistics: [Sum]
-        - name: DiskWriteOps
-          statistics: [Sum]
-        - name: DiskReadBytes
-          statistics: [Sum]
-        - name: DiskWriteBytes
-          statistics: [Sum]
-        - name: NetworkIn
-          statistics: [Sum]
-        - name: NetworkOut
-          statistics: [Sum]
-        - name: NetworkPacketsIn
-          statistics: [Sum]
-        - name: NetworkPacketsOut
-          statistics: [Sum]
-        - name: StatusCheckFailed
-          statistics: [Sum]
-        - name: StatusCheckFailed_Instance
-          statistics: [Sum]
-        - name: StatusCheckFailed_System
-          statistics: [Sum]
+      metrics: *ec2-metrics
     - type: AWS/EBS
       regions:
         - us-east-2
@@ -301,7 +165,7 @@ discovery:
         - roleArn: "arn:aws:iam::683740446523:role/osm-cloudwatch-export-role" # osm-render
       period: 300
       length: 300
-      metrics:
+      metrics: &ebs-metrics
         - name: VolumeReadOps
           statistics: [Sum]
         - name: VolumeWriteOps
@@ -325,23 +189,7 @@ discovery:
         - roleArn: "arn:aws:iam::654129064878:role/osm-cloudwatch-export-role" # osm-dev
       period: 300
       length: 300
-      metrics:
-        - name: VolumeReadOps
-          statistics: [Sum]
-        - name: VolumeWriteOps
-          statistics: [Sum]
-        - name: VolumeReadBytes
-          statistics: [Sum]
-        - name: VolumeWriteBytes
-          statistics: [Sum]
-        - name: VolumeTotalReadTime
-          statistics: [Sum]
-        - name: VolumeTotalWriteTime
-          statistics: [Sum]
-        - name: VolumeIdleTime
-          statistics: [Sum]
-        - name: VolumeQueueLength
-          statistics: [Average]
+      metrics: *ebs-metrics
     - type: AWS/Billing
       regions:
         - us-east-1
@@ -373,7 +221,7 @@ static:
         value: openstreetmap-gps-images
       - name: DestinationBucket
         value: openstreetmap-gps-images-replicate
-    metrics:
+    metrics: &s3-replication-metrics
       - name: ReplicationLatency
         statistics: [Maximum]
         period: 300
@@ -399,19 +247,7 @@ static:
         value: openstreetmap-gps-traces
       - name: DestinationBucket
         value: openstreetmap-gps-traces-replicate
-    metrics:
-      - name: ReplicationLatency
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: BytesPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: OperationsPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
+    metrics: *s3-replication-metrics
   - namespace: AWS/S3
     name: user-avatars-replication
     regions:
@@ -425,19 +261,7 @@ static:
         value: openstreetmap-user-avatars
       - name: DestinationBucket
         value: openstreetmap-user-avatars-replicate
-    metrics:
-      - name: ReplicationLatency
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: BytesPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: OperationsPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
+    metrics: *s3-replication-metrics
   - namespace: AWS/S3
     name: aws-cloudtrail-replication
     regions:
@@ -451,19 +275,7 @@ static:
         value: openstreetmap-aws-cloudtrail
       - name: DestinationBucket
         value: openstreetmap-aws-cloudtrail-replicate
-    metrics:
-      - name: ReplicationLatency
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: BytesPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: OperationsPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
+    metrics: *s3-replication-metrics
   - namespace: AWS/S3
     name: wal-prod-replication
     regions:
@@ -477,16 +289,18 @@ static:
         value: openstreetmap-wal-prod-85d400
       - name: DestinationBucket
         value: openstreetmap-wal-prod-85d400-replicate
-    metrics:
-      - name: ReplicationLatency
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: BytesPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
-      - name: OperationsPendingReplication
-        statistics: [Maximum]
-        period: 300
-        length: 300
+    metrics: *s3-replication-metrics
+  - namespace: AWS/S3
+    name: opentofu-state-replication
+    regions:
+      - eu-north-1
+    roles:
+      - roleArn: "arn:aws:iam::718881314972:role/osm-cloudwatch-export-role" # osm-infra
+    dimensions:
+      - name: RuleId
+        value: replicate-state
+      - name: SourceBucket
+        value: osm-opentofu-state-2756c8
+      - name: DestinationBucket
+        value: osm-opentofu-state-replica-2756c8
+    metrics: *s3-replication-metrics
