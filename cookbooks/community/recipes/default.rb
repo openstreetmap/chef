@@ -76,7 +76,7 @@ git "/srv/community.openstreetmap.org/docker" do
   action :sync
   repository "https://github.com/discourse/discourse_docker.git"
   # DANGER launch wrapper automatically updates git repo if rebuild method used: https://github.com/discourse/discourse_docker/blob/107ffb40fe8b1ea40e00814468db974a4f3f8e8f/launcher#L799
-  revision "e00572d3e3de9768dd609c1a35ee93cd40e7c8e5"
+  revision "e794ae6d4669386a243a39f09dc666b0731ba60f"
   user "root"
   group "root"
   notifies :run, "notify_group[discourse_container_new_data]"
