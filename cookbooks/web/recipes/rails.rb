@@ -197,7 +197,7 @@ systemd_service "rails-export-htaccess" do
   nice 10
   sandbox :enable_network => true
   memory_deny_write_execute false
-  read_write_paths "/var/log/web"
+  read_write_paths ["/var/log/web", "#{rails_directory}/public/export"]
 end
 
 systemd_service "rails-jobs@" do
