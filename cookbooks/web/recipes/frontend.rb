@@ -117,6 +117,13 @@ fail2ban_jail "apache-notes-search" do
   action :delete
 end
 
+service "rails-export-htaccess" do
+  action [:enable, :start]
+  supports :restart => true
+  subscribes :restart, "rails_port[www.openstreetmap.org]"
+  subscribes :restart, "systemd_service[rails-export-htaccess]"
+end
+
 if %w[database_offline database_readonly].include?(node[:web][:status])
   service "rails-jobs@mailers" do
     action :stop

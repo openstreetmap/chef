@@ -183,6 +183,23 @@ rails_port "www.openstreetmap.org" do
   ]
 end
 
+systemd_service "rails-export-htaccess" do
+  description "Rails export htaccess generator"
+  type "simple"
+  environment "RAILS_ENV" => "production",
+              "SECRET_KEY_BASE" => web_passwords["secret_key_base"]
+  user "rails"
+  working_directory rails_directory
+  exec_start "#{node[:ruby][:bundle]} exec rails export:htaccess"
+  restart "on-failure"
+  memory_high "2G"
+  memory_max "3G"
+  nice 10
+  sandbox :enable_network => true
+  memory_deny_write_execute false
+  read_write_paths "/var/log/web"
+end
+
 systemd_service "rails-jobs@" do
   description "Rails job queue runner"
   type "simple"
