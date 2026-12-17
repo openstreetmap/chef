@@ -2,8 +2,9 @@
 
 cd <%= @projectdir %>
 
-<%= @venvprefix %>nominatim refresh --postcodes --word-tokens --threads 4 -v
+<%= @venvprefix %>nominatim refresh --postcodes --word-tokens --threads 6 -v
 <%= @venvprefix %>nominatim admin --clean-deleted '1 month'
+<%= @venvprefix %>nominatim index --threads 6
 
 psql -q -d <%= node[:nominatim][:dbname] %> -c 'VACUUM ANALYSE search_name'
 
