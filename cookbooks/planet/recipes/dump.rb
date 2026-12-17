@@ -95,8 +95,23 @@ directory "/store/planetdump" do
   recursive true
 end
 
+directory "/store/planetdump-gpx" do
+  owner "planet"
+  group "planet"
+  mode "750"
+  recursive true
+end
+
 template "/usr/local/bin/planetdump" do
   source "planetdump.erb"
+  owner "root"
+  group "root"
+  mode "755"
+  variables :password => db_passwords["planetdump"]
+end
+
+template "/usr/local/bin/planetdump-gpx" do
+  source "planetdump-gpx.erb"
   owner "root"
   group "root"
   mode "755"
@@ -130,6 +145,27 @@ systemd_timer "planetdump" do
 end
 
 service "planetdump.timer" do
+  action [:enable, :start]
+end
+
+systemd_service "planetdump-gpx" do
+  description "Planet GPX dump"
+  user "planet"
+  exec_start "/usr/local/bin/planetdump-gpx"
+  memory_max "16G"
+  sandbox :enable_network => true
+  read_write_paths [
+    "/store/planetdump-gpx",
+    node[:planet][:dump][:gpx_directory]
+  ]
+end
+
+systemd_timer "planetdump-gpx" do
+  description "Planet GPX dump"
+  on_calendar "Fri 02:00 #{node[:timezone]}"
+end
+
+service "planetdump-gpx.timer" do
   action [:enable, :start]
 end
 
