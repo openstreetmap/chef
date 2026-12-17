@@ -38,9 +38,9 @@ default_attributes(
     :flatnode_file => "/srv/nominatim.openstreetmap.org/planet-project/nodes.store",
     :api_flavour => "python",
     :api_workers => {
-      "nominatim" => 22
+      "nominatim" => 25
     },
-    :api_pool_size => 8
+    :api_pool_size => 6
   }
 )
 
