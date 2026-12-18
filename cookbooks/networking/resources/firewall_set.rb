@@ -29,6 +29,8 @@ default_action :create
 property :set, :kind_of => String, :name_property => true
 property :members, :kind_of => Array
 
+property :compile_time, TrueClass, :default => true
+
 action :create do
   add_set("ip")
   add_set("ip6")
