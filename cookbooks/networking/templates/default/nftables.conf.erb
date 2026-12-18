@@ -57,6 +57,12 @@ table inet chef-filter {
 <% if set[:timeout] -%>
     timeout <%= set[:timeout] %>s
 <% end -%>
+<% if set[:flags]&.include?("interval") -%>
+    auto-merge
+<% end -%>
+<% if set[:elements] -%>
+    elements = { <%= Array(set[:elements]).join(", ") %> }
+<% end -%>
   }
 
 <% end -%>
