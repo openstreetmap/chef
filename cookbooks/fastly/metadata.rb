@@ -6,3 +6,4 @@ description       "Install Fastly management tools"
 
 version           "1.0.0"
 supports          "ubuntu"
+depends           "networking"

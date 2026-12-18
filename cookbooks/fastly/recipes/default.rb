@@ -49,3 +49,9 @@ remote_file "#{cache_dir}/fastly-ip-list.json" do
   compile_time true
   ignore_failure true
 end
+
+fastlyips = JSON.parse(IO.read("#{cache_dir}/fastly-ip-list.json"))
+
+firewall_set "fastly" do
+  members fastlyips["addresses"] + fastlyips["ipv6_addresses"]
+end
