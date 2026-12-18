@@ -23,6 +23,7 @@ include_recipe "memcached"
 include_recipe "apache"
 include_recipe "fail2ban"
 include_recipe "fastly"
+include_recipe "statuscake"
 include_recipe "web::rails"
 include_recipe "web::cgimap"
 
@@ -39,7 +40,6 @@ apache_module "lbmethod_bybusyness"
 apache_module "remoteip"
 apache_module "reqtimeout"
 apache_module "rewrite"
-apache_module "statuscake"
 apache_module "unique_id"
 
 apache_site "default" do
