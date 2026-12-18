@@ -70,7 +70,7 @@ end
 
 cache_dir = Chef::Config[:file_cache_path]
 
-prometheus_version = "3.16.0"
+prometheus_version = "3.17.0"
 alertmanager_version = "0.35.1"
 karma_version = "0.134"
 
