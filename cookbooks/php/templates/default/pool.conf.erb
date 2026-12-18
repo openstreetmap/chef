@@ -29,6 +29,9 @@ security.limit_extensions = .php .phpx .phpj
 php_admin_flag[session.upload_progress.enabled] = Off
 php_admin_value[post_max_size] = 32M
 
+; Disable PHP version exposure
+php_flag[expose_php] = Off
+
 <% @environment.each do |name, value| -%>
 env[<%= name %>] = <%= value %>
 <% end -%>
