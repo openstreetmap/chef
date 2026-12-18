@@ -24,3 +24,9 @@ remote_file "#{cache_dir}/statuscake-locations.json" do
   compile_time true
   ignore_failure true
 end
+
+statuscakelocations = JSON.parse(IO.read("#{cache_dir}/statuscake-locations.json"))
+
+firewall_set "statuscake" do
+  members statuscakelocations.flat_map { |_, v| [v["ip"], v["ipv6"]] }
+end
