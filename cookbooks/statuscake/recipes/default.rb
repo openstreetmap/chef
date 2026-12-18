@@ -28,5 +28,5 @@ end
 statuscakelocations = JSON.parse(IO.read("#{cache_dir}/statuscake-locations.json"))
 
 firewall_set "statuscake" do
-  members statuscakelocations.flat_map { |_, v| [v["ip"], v["ipv6"]] }
+  members statuscakelocations.flat_map { |_, v| [v["ip"], v["ipv6"]] }.reject(&:empty?)
 end
