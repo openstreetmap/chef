@@ -25,6 +25,7 @@ include_recipe "postgresql"
 include_recipe "prometheus"
 include_recipe "python"
 include_recipe "ruby"
+include_recipe "statuscake"
 include_recipe "tools"
 
 blocks = data_bag_item("tile", "blocks")
@@ -66,13 +67,6 @@ ssl_certificate node[:fqdn] do
 end
 
 fastlyips = JSON.parse(IO.read("#{Chef::Config[:file_cache_path]}/fastly-ip-list.json"))
-
-remote_file "#{Chef::Config[:file_cache_path]}/statuscake-locations.json" do
-  source "https://app.statuscake.com/Workfloor/Locations.php?format=json"
-  compile_time true
-  ignore_failure true
-end
-
 statuscakelocations = JSON.parse(IO.read("#{Chef::Config[:file_cache_path]}/statuscake-locations.json"))
 
 apache_site "default" do

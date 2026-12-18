@@ -39,6 +39,7 @@ apache_module "lbmethod_bybusyness"
 apache_module "remoteip"
 apache_module "reqtimeout"
 apache_module "rewrite"
+apache_module "statuscake"
 apache_module "unique_id"
 
 apache_site "default" do
@@ -63,13 +64,6 @@ template "#{node[:web][:base_directory]}/static/.well-known/security.txt" do
 end
 
 fastlyips = JSON.parse(IO.read("#{Chef::Config[:file_cache_path]}/fastly-ip-list.json"))
-
-remote_file "#{Chef::Config[:file_cache_path]}/statuscake-locations.json" do
-  source "https://app.statuscake.com/Workfloor/Locations.php?format=json"
-  compile_time true
-  ignore_failure true
-end
-
 statuscakelocations = JSON.parse(IO.read("#{Chef::Config[:file_cache_path]}/statuscake-locations.json"))
 
 apache_site "www.openstreetmap.org" do
