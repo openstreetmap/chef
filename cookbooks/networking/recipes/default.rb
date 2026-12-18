@@ -363,12 +363,6 @@ template "/usr/local/bin/nftables" do
   mode "755"
 end
 
-systemd_service "nftables-stop" do
-  action :delete
-  service "nftables"
-  dropin "stop"
-end
-
 systemd_service "nftables-chef" do
   service "nftables"
   dropin "chef"
