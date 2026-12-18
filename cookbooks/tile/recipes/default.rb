@@ -18,6 +18,7 @@
 #
 
 include_recipe "apache"
+include_recipe "fastly"
 include_recipe "git"
 include_recipe "nodejs"
 include_recipe "postgresql"
@@ -62,12 +63,6 @@ end
 ssl_certificate node[:fqdn] do
   domains [node[:fqdn], "tile.openstreetmap.org", "render.openstreetmap.org"]
   notifies :reload, "service[apache2]"
-end
-
-remote_file "#{Chef::Config[:file_cache_path]}/fastly-ip-list.json" do
-  source "https://api.fastly.com/public-ip-list"
-  compile_time true
-  ignore_failure true
 end
 
 fastlyips = JSON.parse(IO.read("#{Chef::Config[:file_cache_path]}/fastly-ip-list.json"))

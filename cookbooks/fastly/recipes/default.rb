@@ -43,3 +43,9 @@ dpkg_package "fastly" do
   source "#{cache_dir}/fastly-#{fastly_version}.deb"
   version fastly_version
 end
+
+remote_file "#{cache_dir}/fastly-ip-list.json" do
+  source "https://api.fastly.com/public-ip-list"
+  compile_time true
+  ignore_failure true
+end

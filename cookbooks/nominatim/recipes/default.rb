@@ -23,6 +23,7 @@ include_recipe "python"
 include_recipe "nginx"
 include_recipe "git"
 include_recipe "fail2ban"
+include_recipe "fastly"
 
 basedir = "/srv/nominatim.openstreetmap.org"
 project_directory = "#{basedir}/planet-project"
@@ -243,12 +244,6 @@ nginx_site "default" do
 end
 
 frontends = search(:node, "recipes:web\\:\\:frontend").sort_by(&:name)
-
-remote_file "#{Chef::Config[:file_cache_path]}/fastly-ip-list.json" do
-  source "https://api.fastly.com/public-ip-list"
-  compile_time true
-  ignore_failure true
-end
 
 fastlyips = JSON.parse(IO.read("#{Chef::Config[:file_cache_path]}/fastly-ip-list.json"))
 

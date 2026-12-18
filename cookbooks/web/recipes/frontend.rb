@@ -22,6 +22,7 @@ node.default[:memcached][:ip_address] = node.internal_ipaddress || "127.0.0.1"
 include_recipe "memcached"
 include_recipe "apache"
 include_recipe "fail2ban"
+include_recipe "fastly"
 include_recipe "web::rails"
 include_recipe "web::cgimap"
 
@@ -59,12 +60,6 @@ template "#{node[:web][:base_directory]}/static/.well-known/security.txt" do
   owner "root"
   group "root"
   mode "644"
-end
-
-remote_file "#{Chef::Config[:file_cache_path]}/fastly-ip-list.json" do
-  source "https://api.fastly.com/public-ip-list"
-  compile_time true
-  ignore_failure true
 end
 
 fastlyips = JSON.parse(IO.read("#{Chef::Config[:file_cache_path]}/fastly-ip-list.json"))
