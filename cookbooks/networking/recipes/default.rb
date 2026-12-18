@@ -24,6 +24,7 @@ require "ipaddr"
 require "yaml"
 
 keys = data_bag_item("networking", "keys")
+admins = data_bag_item("networking", "admins")
 
 file "/etc/netplan/00-installer-config.yaml" do
   action :delete
@@ -379,6 +380,10 @@ else
   service "nftables" do
     action [:disable, :stop]
   end
+end
+
+firewall_set "admins" do
+  members admins["hosts"]
 end
 
 if node[:networking][:wireguard][:enabled]
