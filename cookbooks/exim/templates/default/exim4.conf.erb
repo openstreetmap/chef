@@ -51,6 +51,8 @@
 
 primary_hostname = <%= node[:fqdn] %>
 
+# Do not expose the Exim version in the SMTP banner
+smtp_banner = $smtp_active_hostname ESMTP
 
 # The next three settings create two lists of domains and one list of hosts.
 # These lists are referred to later in this configuration using the syntax
