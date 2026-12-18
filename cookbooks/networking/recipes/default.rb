@@ -405,6 +405,14 @@ firewall_rule "accept-http-osm" do
   dest_ports %w[http https]
 end
 
+firewall_rule "accept-http-admins" do
+  action :accept
+  context :incoming
+  protocol :tcp
+  source :admins
+  dest_ports %w[http https]
+end
+
 firewall_rule "accept-http" do
   action :accept
   context :incoming
