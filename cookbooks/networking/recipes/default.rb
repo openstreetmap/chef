@@ -401,37 +401,16 @@ firewall_rule "accept-http-osm" do
   action :accept
   context :incoming
   protocol :tcp
-  source :osm
+  source [:osm, :admins]
   dest_ports %w[http https]
 end
 
-firewall_rule "accept-http-admins" do
+firewall_rule "accept-http" do
   action :accept
   context :incoming
   protocol :tcp
-  source :admins
+  source node[:networking][:firewall][:http_source]
   dest_ports %w[http https]
-end
-
-if node[:networking][:firewall][:http_source]
-  Array(node[:networking][:firewall][:http_source]).each do |source|
-    firewall_rule "accept-http-#{source}" do
-      action :accept
-      context :incoming
-      protocol :tcp
-      source source
-      dest_ports %w[http https]
-      rate_limit node[:networking][:firewall][:http_rate_limit]
-      connection_limit node[:networking][:firewall][:http_connection_limit]
-    end
-  end
-else
-  firewall_rule "accept-http" do
-    action :accept
-    context :incoming
-    protocol :tcp
-    dest_ports %w[http https]
-    rate_limit node[:networking][:firewall][:http_rate_limit]
-    connection_limit node[:networking][:firewall][:http_connection_limit]
-  end
+  rate_limit node[:networking][:firewall][:http_rate_limit]
+  connection_limit node[:networking][:firewall][:http_connection_limit]
 end

@@ -40,28 +40,33 @@ property :helper, :kind_of => String
 property :compile_time, TrueClass, :default => true
 
 action :accept do
-  add_rule(:accept, "ip")
-  add_rule(:accept, "ip6")
+  add_rules(:accept, "ip")
+  add_rules(:accept, "ip6")
 end
 
 action :drop do
-  add_rule(:drop, "ip")
-  add_rule(:drop, "ip6")
+  add_rules(:drop, "ip")
+  add_rules(:drop, "ip6")
 end
 
 action :reject do
-  add_rule(:reject, "ip")
-  add_rule(:reject, "ip6")
+  add_rules(:reject, "ip")
+  add_rules(:reject, "ip6")
 end
 
 action_class do
-  def add_rule(action, ip)
+  def add_rules(action, ip)
+    addresses(new_resource.source, ip).each do |source|
+      addresses(new_resource.dest, ip).each do |dest|
+        add_rule(action, source, dest, ip)
+      end
+    end
+  end
+
+  def add_rule(action, source, dest, ip)
     rule = []
 
     protocol = new_resource.protocol.to_s
-
-    source = addresses(new_resource.source, ip)
-    dest = addresses(new_resource.dest, ip)
 
     return if new_resource.source && source.empty?
     return if new_resource.dest && dest.empty?
@@ -114,16 +119,17 @@ action_class do
   end
 
   def addresses(addresses, ip)
-    if addresses.is_a?(Symbol)
-      addresses
-    else
-      Array(addresses).map do |address|
-        if ip == "ip" && IPAddr.new(address.to_s).ipv4?
-          address
-        elsif ip == "ip6" && IPAddr.new(address.to_s).ipv6?
-          address
+    if addresses
+      groups = Array(addresses).group_by do |address|
+        if address.is_a?(Symbol) then "set"
+        elsif IPAddr.new(address.to_s).ipv4? then "ip"
+        elsif IPAddr.new(address.to_s).ipv6? then "ip6"
         end
-      end.compact
+      end
+
+      groups.fetch("set", []).append(groups[ip]).compact
+    else
+      [nil]
     end
   end
 
