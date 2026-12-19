@@ -408,7 +408,7 @@ end
 firewall_rule "accept-http" do
   action :accept
   context :incoming
-  protocol :tcp
+  protocol node[:networking][:firewall][:http_protocols]
   source node[:networking][:firewall][:http_source]
   dest_ports %w[http https]
   rate_limit node[:networking][:firewall][:http_rate_limit]
