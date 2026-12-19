@@ -28,7 +28,7 @@ default_action :nothing
 
 property :rule, :kind_of => String, :name_property => true
 property :context, :kind_of => Symbol, :required => true, :is => [:incoming, :outgoing]
-property :protocol, :kind_of => Symbol, :required => true, :is => [:udp, :tcp]
+property :protocol, :kind_of => [Symbol, Array], :required => true
 property :source, :kind_of => [String, Symbol, Array]
 property :dest, :kind_of => [String, Symbol, Array]
 property :dest_ports, :kind_of => [String, Integer, Array]
@@ -56,17 +56,17 @@ end
 
 action_class do
   def add_rules(action, ip)
-    addresses(new_resource.source, ip).each do |source|
-      addresses(new_resource.dest, ip).each do |dest|
-        add_rule(action, source, dest, ip)
+    Array(new_resource.protocol).each do |protocol|
+      addresses(new_resource.source, ip).each do |source|
+        addresses(new_resource.dest, ip).each do |dest|
+          add_rule(action, protocol.to_s, source, dest, ip)
+        end
       end
     end
   end
 
-  def add_rule(action, source, dest, ip)
+  def add_rule(action, protocol, source, dest, ip)
     rule = []
-
-    protocol = new_resource.protocol.to_s
 
     return if new_resource.source && source.empty?
     return if new_resource.dest && dest.empty?
@@ -75,7 +75,7 @@ action_class do
     rule << "#{protocol} dport #{format_ports(new_resource.dest_ports)}" if new_resource.dest_ports
     rule << "#{ip} saddr #{format_addresses(source, ip)}" if new_resource.source
     rule << "#{ip} daddr #{format_addresses(dest, ip)}" if new_resource.dest
-    rule << "ct state new" if new_resource.protocol == :tcp
+    rule << "ct state new" if protocol == "tcp"
 
     if new_resource.connection_limit
       set = "connlimit-#{new_resource.rule}-#{ip}"
