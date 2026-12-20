@@ -24,9 +24,9 @@ upstream <%= @name %>_fastcgi {
 <% end -%>
 
 server {
-    # Enable QUIC and HTTP/3 support
-    listen 443 quic reuseport;
-    listen [::]:443 quic reuseport;
+    # Enable QUIC and HTTP/3 support (reuseport is set once in nginx_titiler.conf.erb)
+    listen 443 quic;
+    listen [::]:443 quic;
 
     listen 443 ssl;
     listen [::]:443 ssl;
