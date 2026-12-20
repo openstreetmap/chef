@@ -29,6 +29,11 @@ server {
 
     http2 on;
 
+    # Enable QUIC and HTTP/3 support
+    listen 443 quic reuseport;
+    listen [::]:443 quic reuseport;
+    add_header Alt-Svc 'h3=":443"; ma=86400' always;
+
     # QGIS bug causes unexpected timeout: https://qt-project.atlassian.net/browse/QTBUG-147237
     # Keep requests high to avoid bug
     keepalive_requests 10000;
