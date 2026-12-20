@@ -18,6 +18,7 @@ location ~* "^/layer/<%= @layer %>/(\d+)/(\d+)/(\d+)\.(jpg|jpeg|png|webp)$" {
   add_header Cache-Control "public, max-age=2678400, stale-while-revalidate=2678400, stale-if-error=2678400" always;
   add_header x-cache-status $upstream_cache_status always;
   add_header Access-Control-Allow-Origin "*" always;
+  add_header Alt-Svc 'h3=":443"; ma=86400' always;
 }
 
 location @<%= @site %>_<%= @layer %>_backend {
