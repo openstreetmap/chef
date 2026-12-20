@@ -26,8 +26,8 @@ server {
     listen 443 quic reuseport;
     listen [::]:443 quic reuseport;
 
-    listen 443 ssl;
-    listen [::]:443 ssl;
+    listen 443 ssl deferred backlog=16384 reuseport;
+    listen [::]:443 ssl deferred backlog=16384 reuseport;
 
     http2 on;
 
@@ -74,6 +74,8 @@ server {
       deny all;
     }
 }
+
+quic_gso on;
 
 open_file_cache max=200000 inactive=60s;
 open_file_cache_valid 120s;
