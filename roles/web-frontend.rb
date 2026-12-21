@@ -24,7 +24,11 @@ default_attributes(
   },
   :networking => {
     :firewall => {
-      :http_rate_limit => "s:5/sec:30"
+      :http_rate_limit => "s:5/sec:30",
+      :http_source => [
+        :fastly,
+        :statuscake
+      ]
     }
   },
   :passenger => {
