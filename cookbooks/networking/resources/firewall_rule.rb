@@ -75,7 +75,7 @@ action_class do
     rule << "#{protocol} dport #{format_ports(new_resource.dest_ports)}" if new_resource.dest_ports
     rule << "#{ip} saddr #{format_addresses(source, ip)}" if new_resource.source
     rule << "#{ip} daddr #{format_addresses(dest, ip)}" if new_resource.dest
-    rule << "ct state new" if protocol == "tcp"
+    rule << "ct state new"
 
     if new_resource.connection_limit
       set = "connlimit-#{new_resource.rule}-#{ip}"
