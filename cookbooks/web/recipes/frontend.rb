@@ -20,10 +20,10 @@
 node.default[:memcached][:ip_address] = node.internal_ipaddress || "127.0.0.1"
 node.default[:networking][:firewall][:http_source] = [:fastly, :statuscake]
 
-include_recipe "memcached"
 include_recipe "apache"
 include_recipe "fail2ban"
 include_recipe "fastly"
+include_recipe "memcached"
 include_recipe "statuscake"
 include_recipe "web::rails"
 include_recipe "web::cgimap"
@@ -105,6 +105,12 @@ end
 
 fail2ban_jail "apache-notes-search" do
   action :delete
+end
+
+directory "#{node[:web][:base_directory]}/rails/public/export" do
+  owner "rails"
+  group "rails"
+  mode "755"
 end
 
 service "rails-export-htaccess" do
