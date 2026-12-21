@@ -18,6 +18,7 @@
 #
 
 node.default[:memcached][:ip_address] = node.internal_ipaddress || "127.0.0.1"
+node.default[:networking][:firewall][:http_source] = [:fastly, :statuscake]
 
 include_recipe "memcached"
 include_recipe "apache"
