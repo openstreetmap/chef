@@ -400,7 +400,7 @@ end
 firewall_rule "accept-http-osm" do
   action :accept
   context :incoming
-  protocol :tcp
+  protocol node[:networking][:firewall][:http_protocols]
   source [:osm, :admins]
   dest_ports %w[http https]
 end
