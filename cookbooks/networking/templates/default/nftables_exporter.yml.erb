@@ -1,0 +1,5 @@
+nftables_exporter:
+  bind_to: "<%= @listen_address %>"
+  url_path: "/metrics"
+  nft_location: /sbin/nft
+  log_level: warn

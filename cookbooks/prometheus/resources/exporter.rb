@@ -173,13 +173,13 @@ action_class do
   end
 
   def executable_options
-    "--#{new_resource.listen_switch}=#{listen_argument} #{Array(new_resource.options).join(' ')}"
+    Array(new_resource.options).prepend(listen_argument).compact.join(" ")
   end
 
   def listen_argument
     case new_resource.listen_type
-    when "address" then listen_address
-    when "url" then "http://#{listen_address}/metrics"
+    when "address" then "--#{new_resource.listen_switch}=#{listen_address}"
+    when "url" then "--#{new_resource.listen_switch}=http://#{listen_address}/metrics"
     end
   end
 

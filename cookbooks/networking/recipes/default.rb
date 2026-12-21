@@ -414,3 +414,31 @@ firewall_rule "accept-http" do
   rate_limit node[:networking][:firewall][:http_rate_limit]
   connection_limit node[:networking][:firewall][:http_connection_limit]
 end
+
+listen_address = if node[:prometheus][:mode] == "wireguard"
+                   "[#{node[:prometheus][:address]}]:9630"
+                 else
+                   "#{node[:prometheus][:address]}:9630"
+                 end
+
+directory "/etc/prometheus/exporters" do
+  owner "root"
+  group "root"
+  mode "755"
+  recursive true
+end
+
+template "/etc/prometheus/exporters/nftables_exporter.yml" do
+  source "nftables_exporter.yml.erb"
+  owner "root"
+  group "root"
+  mode "644"
+  variables :listen_address => listen_address
+end
+
+prometheus_exporter "nftables" do
+  port 9630
+  listen_type "none"
+  options "--config=/etc/prometheus/exporters/nftables_exporter.yml"
+  subscribes :restart, "template[/etc/prometheus/exporters/nftables_exporter.yml]"
+end
