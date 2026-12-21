@@ -27,7 +27,7 @@ include_recipe "statuscake"
 include_recipe "web::rails"
 include_recipe "web::cgimap"
 
-admins = data_bag_item("apache", "admins")
+admins = data_bag_item("networking", "admins")
 web_passwords = data_bag_item("web", "passwords")
 
 apache_module "alias"

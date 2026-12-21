@@ -25,7 +25,7 @@ include_recipe "networking"
 passwords = data_bag_item("prometheus", "passwords")
 tokens = data_bag_item("prometheus", "tokens")
 aws_credentials = data_bag_item("prometheus", "aws")
-admins = data_bag_item("apache", "admins")
+admins = data_bag_item("networking", "admins")
 
 prometheus_exporter "fastly" do
   port 8080

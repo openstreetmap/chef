@@ -41,7 +41,7 @@ end
 
 apache_module "http2"
 
-admins = data_bag_item("apache", "admins")
+admins = data_bag_item("networking", "admins")
 
 apache_conf "httpd" do
   template "httpd.conf.erb"

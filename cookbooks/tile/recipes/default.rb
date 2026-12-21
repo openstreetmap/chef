@@ -29,7 +29,7 @@ include_recipe "statuscake"
 include_recipe "tools"
 
 blocks = data_bag_item("tile", "blocks")
-admins = data_bag_item("apache", "admins")
+admins = data_bag_item("networking", "admins")
 web_passwords = data_bag_item("web", "passwords")
 
 group "tile" do
