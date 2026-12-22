@@ -47,7 +47,7 @@ default_attributes(
     :api_workers => {
       "nominatim" => 22
     },
-    :api_pool_size => 8
+    :api_pool_size => 6
   }
 )
 
