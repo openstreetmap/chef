@@ -5,7 +5,7 @@ default_attributes(
   :networking => {
     :interfaces => {
       :external => {
-        :interface => "eth0",
+        :interface => "ens18",
         :role => :external,
         :inet => {
           :address => "10.5.7.35",
