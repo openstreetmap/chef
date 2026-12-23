@@ -80,7 +80,8 @@ remote_directory "/store/planet/cc-by-sa/full-experimental" do
 end
 
 [:xml_directory, :xml_history_directory,
- :pbf_directory, :pbf_history_directory].each do |dir|
+ :pbf_directory, :pbf_history_directory,
+ :gpx_directory].each do |dir|
   directory node[:planet][:dump][dir] do
     owner "planet"
     group "planet"
