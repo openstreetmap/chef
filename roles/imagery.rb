@@ -46,5 +46,5 @@ run_list(
   "recipe[imagery::mw_dos_topo]",
   "recipe[imagery::zw_topo]",
   "recipe[imagery::ls_topo]",
-  "recipe[imagery::bw_topo]",
+  "recipe[imagery::bw_topo]"
 )
