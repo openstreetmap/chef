@@ -28,9 +28,9 @@ end
 imagery_layer "bw_topo_50k" do
   site "botswana-topo.openstreetmap.org.za"
   title "Botswana Topo 50k"
-  projection "EPSG:3857"
+  projection "EPSG:4326"
   source "/store/imagery/bw/50k-topo/combined.vrt"
   copyright "Surveyor-General, Botswana"
   default_layer true
-  revision 1
+  revision 2
 end
