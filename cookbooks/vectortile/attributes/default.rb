@@ -14,9 +14,9 @@ default[:vectortile][:ocean][:enabled] = true
 default[:vectortile][:ocean][:threads] = [0.2 * node.cpu_cores, 2].max.ceil
 default[:vectortile][:ocean][:tileupdate] = true
 
-default[:vectortile][:tilekiln][:version] = "0.8.4"
-default[:vectortile][:spirit][:version] = "4a1fdc182f8aaa465ff2163efe0085dba296f7fb"
-default[:vectortile][:themepark][:version] = "b7bf8d5519b7809370f9a92d7fceda74266775dd"
+default[:vectortile][:tilekiln][:version] = "0.8.5"
+default[:vectortile][:spirit][:version] = "9810f78adb390c352e1659f010db2e262a8f07bf"
+default[:vectortile][:themepark][:version] = "d2c67efb591b68e086c1938a2fda23b2adcf3e57"
 
 default[:postgresql][:versions] |= [node[:vectortile][:database][:cluster].split("/").first]
 default[:postgresql][:monitor_database] = "tiles"
