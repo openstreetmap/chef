@@ -182,7 +182,6 @@ PROMETHEUS_PERMISSIONS = {
   diary_entries
   diary_entry_subscriptions
   friends
-  gps_points
   gpx_file_tags
   gpx_files
   gpx_tracks
