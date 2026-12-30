@@ -102,13 +102,13 @@ hooks:
     - exec:
         cd: $home/plugins
         cmd:
-          - if [ ! -d discourse-oauth2-basic ]; then sudo -H -E -u discourse git clone --depth 1 --branch main https://github.com/discourse/discourse-oauth2-basic.git; fi
-          - if [ ! -d discourse-solved ]; then sudo -H -E -u discourse git clone --depth 1 --branch main https://github.com/discourse/discourse-solved.git; fi
-          - if [ ! -d discourse-reactions ]; then sudo -H -E -u discourse git clone --depth 1 --branch main https://github.com/discourse/discourse-reactions.git; fi
-          - if [ ! -d discourse-prometheus ]; then sudo -H -E -u discourse git clone --depth 1 --branch main https://github.com/discourse/discourse-prometheus.git; fi
-          - if [ ! -d discourse-translator ]; then sudo -H -E -u discourse git clone --depth 1 --branch main https://github.com/discourse/discourse-translator.git; fi
-          - if [ ! -d discourse-saved-searches ]; then sudo -H -E -u discourse git clone --depth 1 --branch main https://github.com/discourse/discourse-saved-searches.git; fi
-          - if [ ! -d discourse-post-voting ]; then sudo -H -E -u discourse git clone --depth 1 --branch main https://github.com/discourse/discourse-post-voting.git; fi
+          - if [ ! -d discourse-oauth2-basic ]; then sudo -H -E -u discourse git clone --depth 1 --no-single-branch --branch main https://github.com/discourse/discourse-oauth2-basic.git; fi
+          - if [ ! -d discourse-solved ]; then sudo -H -E -u discourse git clone --depth 1 --no-single-branch --branch main https://github.com/discourse/discourse-solved.git; fi
+          - if [ ! -d discourse-reactions ]; then sudo -H -E -u discourse git clone --depth 1 --no-single-branch --branch main https://github.com/discourse/discourse-reactions.git; fi
+          - if [ ! -d discourse-prometheus ]; then sudo -H -E -u discourse git clone --depth 1 --no-single-branch --branch main https://github.com/discourse/discourse-prometheus.git; fi
+          - if [ ! -d discourse-translator ]; then sudo -H -E -u discourse git clone --depth 1 --no-single-branch --branch main https://github.com/discourse/discourse-translator.git; fi
+          - if [ ! -d discourse-saved-searches ]; then sudo -H -E -u discourse git clone --depth 1 --no-single-branch --branch main https://github.com/discourse/discourse-saved-searches.git; fi
+          - if [ ! -d discourse-post-voting ]; then sudo -H -E -u discourse git clone --depth 1 --no-single-branch --branch main https://github.com/discourse/discourse-post-voting.git; fi
     - exec:
         # Needs to be copied in else builtin git cleanup fails
         cd: $home
