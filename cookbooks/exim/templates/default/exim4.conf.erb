@@ -517,7 +517,7 @@ acl_check_rcpt:
   # documentation about callouts before doing this.
 
   deny    domains = +relay_to_domains
-         !verify  = recipient/callout/defer_ok
+         !verify  = recipient/callout=use_postmaster/defer_ok
 
   deny    domains = !+relay_to_domains
          !verify  = recipient
