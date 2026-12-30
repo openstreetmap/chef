@@ -25,3 +25,8 @@ apt_repository "postgresql" do
   components ["main"]
   key "https://www.postgresql.org/media/keys/ACCC4CF8.asc"
 end
+
+apt_preference "libpqxx-dev" do
+  pin "origin *.debian.org"
+  pin_priority "1100"
+end
