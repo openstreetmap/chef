@@ -599,6 +599,25 @@ acl_check_data:
 
 begin routers
 
+# This router handles valid mail to SRS addresses
+
+srs:
+  driver = redirect
+  senders = :
+  domains = +local_domains
+  condition = ${if inbound_srs {$local_part} {<%= @secrets["srs"] %>}}
+  data = $srs_recipient
+
+# This router handles invalid mail to SRS addresses
+
+srs_failure:
+  driver = redirect
+  senders = :
+  domains = +local_domains
+  condition = ${if inbound_srs {$local_part} {}}
+  allow_fail
+  data = :fail:
+
 # This router handles aliasing using a linearly searched alias file with the
 # name /etc/aliases. When this configuration is installed automatically,
 # the name gets inserted into this file from whatever is set in Exim's
@@ -720,8 +739,9 @@ smarthost:
 dnslookup:
   driver = dnslookup
   domains = ! +local_domains
-  transport = signed_smtp
-  same_domain_copy_routing = yes
+  transport = ${if eq {$local_part@$domain} \
+                      {$original_local_part@$original_domain} \
+                   {signed_smtp} {forwarded_smtp}}
   ignore_target_hosts = 0.0.0.0 : 127.0.0.0/8
   no_more
 <% end -%>
@@ -748,6 +768,18 @@ remote_smtp:
 <% if node.platform?("debian") || (node.platform?("ubuntu") && node[:lsb][:release].to_f >= 22.04) -%>
   message_linelength_limit = 1G
 <% end -%>
+  tls_require_ciphers = <%= node[:ssl][:gnutls_ciphers] %>:%LATEST_RECORD_VERSION
+
+
+# This transport is used for forwarding messages over SMTP connections.
+
+forwarded_smtp:
+  driver = smtp
+  max_rcpt = 1
+<% if node.platform?("debian") || (node.platform?("ubuntu") && node[:lsb][:release].to_f >= 22.04) -%>
+  message_linelength_limit = 1G
+<% end -%>
+  return_path = ${srs_encode {<%= @secrets["srs"] %>} {$return_path} {$original_domain}}
   tls_require_ciphers = <%= node[:ssl][:gnutls_ciphers] %>:%LATEST_RECORD_VERSION
 
 

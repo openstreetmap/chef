@@ -20,6 +20,8 @@
 include_recipe "networking"
 include_recipe "prometheus"
 
+secrets = data_bag_item("exim", "secrets")
+
 package %w[
   exim4
   openssl
@@ -189,7 +191,8 @@ template "/etc/exim4/exim4.conf" do
   group "Debian-exim"
   mode "644"
   variables :relay_to_domains => relay_to_domains.sort,
-            :relay_from_hosts => relay_from_hosts.sort
+            :relay_from_hosts => relay_from_hosts.sort,
+            :secrets => secrets
   notifies :restart, "service[exim4]"
 end
 
