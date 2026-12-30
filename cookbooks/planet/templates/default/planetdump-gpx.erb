@@ -1,0 +1,71 @@
+#!/bin/bash
+
+# DO NOT EDIT - This file is being maintained by Chef
+
+# Exit on error
+set -e
+
+# Save the date
+date=$(date +%y%m%d)
+
+# Check the lock
+if [ -f /tmp/planetdump-gpx.lock ]; then
+    if [ "$(ps -p `cat /tmp/planetdump-gpx.lock` | wc -l)" -gt 1 ]; then
+        echo "Error: Another planetdump-gpx is running"
+        exit 1
+    else
+        rm /tmp/planetdump-gpx.lock
+    fi
+fi
+
+# Create lock file
+echo $$ > /tmp/planetdump-gpx.lock
+
+# Define cleanup function
+function cleanup {
+    # Remove the lock file
+    rm /tmp/planetdump-gpx.lock
+}
+
+# Remove lock on exit
+trap cleanup EXIT
+
+# Change to working directory
+cd /store/planetdump-gpx
+
+# Cleanup
+rm -rf gpx.dmp
+rm -rf gpx_files gpx_tracks gpx_file_tags
+
+# Run the database dump
+PGPASSWORD="<%= @password %>" \
+  pg_dump --host=<%= node[:web][:database_host] %> \
+          --user=planetdump \
+          --format=custom \
+          --data-only \
+          --table=gpx_files \
+          --table=gpx_tracks \
+          --table=gpx_file_tags \
+          --file=/store/planetdump-gpx/gpx.dmp openstreetmap
+
+# Run the dump (only identifiable traces are written)
+time nice -n 19 /opt/planet-dump-ng/planet-dump-ng \
+     --max-concurrency=4 \
+     -c "pbzip2 -c" -f "/store/planetdump-gpx/gpx.dmp" \
+     --gpx "gpx-${date}.gpx.bz2"
+
+# Remove the work files, gpx.dmp also has the traces that are not public
+rm -rf gpx.dmp gpx_files gpx_tracks gpx_file_tags
+
+# Move the dump into place
+dir="<%= node[:planet][:dump][:gpx_directory] %>"
+name="gpx-${date}.gpx.bz2"
+latest="gpx-latest.gpx.bz2"
+
+md5sum "${name}" > "${name}.md5"
+mv "${name}" "${name}.md5" "${dir}"
+ln -sf "${name}" "${dir}/${latest}"
+sed -e "s/${name}/${latest}/" "${dir}/${name}.md5" > "${dir}/${latest}.md5"
+
+# Remove the older dumps, only the latest one is kept
+find "${dir}" -maxdepth 1 -type f -name "gpx-[0-9][0-9][0-9][0-9][0-9][0-9].gpx.bz2*" ! -name "${name}*" -delete
