@@ -72,7 +72,7 @@ env:
 <% end -%>
 
   # Allow list for prometheus metric collection
-  DISCOURSE_PROMETHEUS_TRUSTED_IP_ALLOWLIST_REGEX: '^<%= @prometheus_servers.map { |a| Regexp.escape(a) }.join("|") %>$'
+  DISCOURSE_PROMETHEUS_TRUSTED_IP_ALLOWLIST_REGEX: '^(?:<%= @prometheus_servers.map { |a| Regexp.escape(a) }.join("|") %>)$'
 
   # Increase base SIDEKIQ memory limit to 1GB
   UNICORN_SIDEKIQ_MAX_RSS: 1000
